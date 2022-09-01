@@ -57,4 +57,4 @@ Inst	 OPCode	Operand	Operand	Operand
 13.	LoadConstant	C	<1Hex reg>	need to be able to load -1
 14.	ReadInt	D	<1Hex reg>				// reads from textbox into register 
 15.	WriteInt	E	<1Hex reg>				// writes from register to label
-16.	???		F
+16.	???		F    // NOTE: COMPARE we need Compare. OR Branch hequal
