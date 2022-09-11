@@ -1,6 +1,16 @@
-Our project is creating an Introduction to Assembly Emulator styled after ARM, our professor aslo wants us add certain features present in similar projects like marie.js.org.  Considering the simplified scope, this page is to specify the use of the programming language usable.
+Our project is creating an Introduction to Assembly Emulator styled after ARM, our professor also wants us add certain features present in similar projects like marie.js.org.  Considering the simplified scope, this page is to specify the use of the programming language.
+
+#Language basics
+
+The language is written using the instruction sets listed below, implement some Arm style notation, and is highly simplified. 
+
+Each program is given a set amount of memory, 256 "spaces" each space can hold a 4 hexadecimal digits.
+Instructions are to share the memory space and be loaded at location 0.
 
 # Registers
+
+All registers can store 1 word of memory.
+
 | Name        | Hex Address | Quick Address|
 | -------------- | ----------- | ------------ |
 | Register 0  | r0x0 | r0 |
@@ -21,7 +31,37 @@ Our project is creating an Introduction to Assembly Emulator styled after ARM, o
 | Program Counter | r0xf | pc, rf |
 
 # Memory
-There is a set limit of 256 bytes of memory for our emulator.
+The user will address memory with 2 hex digits, from 00 to ff.
+
+In code this can be written as:
+| Full Hex Notation   | Quick Notation|
+| -------------- | ------------ |
+| m0x00  | m00 |
+| m0xa2  | ma2 |
+| m0xff  | mff |
+
+
+#Number Values
+Users may hard code number values in Hexadecimal up to 4 digits.
+Keep in mind that there is no separation of executable text and data in this emulator.
+
+Notated as:
+| Full Hex Notation   | Quick Notation|
+| -------------- | ------------ |
+| #0x0000  | #0000 |
+| #0x00a2  | #00a2 |
+| #0x00ff  | #00ff |
+
+# Labels
+Any collection of symbols on a line that do note constitute code or values will be read as a label.
+Labels are functionally a memory address
+
+|example:| function|
+|----------------------|-------------------|
+|myLabel: add r0 r1 r0| |
+|myLabel: #1234 | |
+
+
 
 The Following is a specification of 
 
