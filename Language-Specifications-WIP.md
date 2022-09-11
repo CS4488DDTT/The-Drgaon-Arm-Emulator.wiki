@@ -5,7 +5,9 @@ Our project is creating an Introduction to Assembly Emulator styled after ARM, o
 The language is written using the instruction sets listed below, implement some Arm style notation, and is highly simplified. 
 
 Each program is given a set amount of memory, 256 "spaces" each space can hold a 4 hexadecimal digits.
-Instructions are to share the memory space and be loaded at location 0.
+Memory spaces can thus hold: another memory address, an instruction, or a number value.
+
+Instructions share the memory and be loaded starting at location 0.
 
 # Registers
 
@@ -43,7 +45,7 @@ In code this can be written as:
 
 #Number Values
 Users may hard code number values in Hexadecimal up to 4 digits.
-Keep in mind that there is no separation of executable text and data in this emulator.
+These number values should take up there own line in the code, and will be placed into memory at that line.
 
 Notated as:
 | Full Hex Notation   | Quick Notation|
@@ -52,34 +54,76 @@ Notated as:
 | #0x00a2  | #00a2 |
 | #0x00ff  | #00ff |
 
+Keep in mind that there is no separation of executable text and data in this emulator,
+if the Program Counter gets set to this line the number value will be attemptable as code.
+This is dangerous.
+
+EXTENSIBLE FEATURE: automatic value aliasing in code as quality of life improvement for the programmer. Not present in the MVP.
+
 # Labels
+
+Labels as a whole are an EXTESIBLE FEATURE, but they are at the top of the list.
+
 Any collection of symbols on a line that do note constitute code or values will be read as a label.
-Labels are functionally a memory address
+Labels are functionally a memory address.
 
-|example:| function|
-|----------------------|-------------------|
-|myLabel: add r0 r1 r0| |
-|myLabel: #1234 | |
+When a label of characters is read in inside an instruction, the Translator will understand that to be the memory location of that label.
+If the label doesn't exist (or is misspelled) the Translation will fail.
+
+You may create a label and populate it with all the same things as a memory address: another memory address, an instruction, or a number value.
+
+|example:| 
+|----------------------|
+|myLabel: m00|
+|mySecondLabel: myLabel|
+|myLabel: add r0 r1 r0|
+|myLabel: #1234 | 
 
 
+# Instructions
 
-The Following is a specification of 
+The Following is a specification of our instruction set.
 
 
-Inst	 OPCode	Operand	Operand	Operand
-1.	Halt 		0	
-2.	Load		1	<Hex mem> 	<1Hex reg>
-3.	Store		2	<Hex mem>	<1Hex reg>
-4.	Add		3	<1Hex reg>	<1Hex reg>	<1Hex reg>	//or could replace 2nd reg content
-5.	Subt		4	<1Hex reg>	<1Hex reg>	<1Hex reg>	
-6.	Mult		5	<1Hex reg>	<1Hex reg>	<1Hex reg>    
-7.	IntDivide	6	<1Hex reg>	<1Hex reg>	<1Hex reg>
-8.	Load Indirect	7	<2Hex mem> 	<1Hex reg>
-9.	Store Indirect	8	<2Hex mem> 	<1Hex reg>
-10.	Branch		9	<2Hex mem>
-11.	BranchNeg	A	<1Hex reg>	<2Hex mem>	
-12.	BranchPos	B	<1Hex reg>	<2Hex mem>
-13.	LoadConstant	C	<1Hex reg>	need to be able to load -1
-14.	ReadInt	D	<1Hex reg>				// reads from textbox into register 
-15.	WriteInt	E	<1Hex reg>				// writes from register to label
-16.	???		F
+NOTE: The last 2 instructions are NOT ready.
+Load constant only using a register doesn't make sense to me,
+If the emulator allows the coding of values as described above, then the instruction becomes redundant.
+
+|Instruction Name| Quick Notation | Hex Code | Parameters | Description |  
+|----------------|----------------|-----------------|------------------|-------------------------------------------------------|
+| Halt | hlt | 0 | [none] | Ends the program |
+| Load | ld | 1 | (Memory, Register) | Brings the value from memory location to the register. |
+| Store | st | 2| (Memory, Register) | Brings the values from register to memory location. |
+| Add | add | 3 | (1st Register, 2nd Register, 3rd Register) | The 1st and 2nd Registers are added, result placed in 3rd. | 
+| Subtract | sub | 4 | (1st Register, 2nd Register, 3rd Register) | The 1st Register subtracts the 2nd, result placed in 3rd. | 
+| Multiply | mul | 5 | (1st Register, 2nd Register, 3rd Register) | The 1st and 2nd Registers are multiplied, result placed in 3rd. | 
+| Integer Divide | div | 6 | (1st Register, 2nd Register, 3rd Register) | The 1st Register is divided by the Second, result placed in 3rd. | 
+| Load Indirect | ldi | 7 | (Memory, Register) | Brings the value from location Pointed at by the Memory Location to the register. |
+| Store Indirect | sti | 8 | (Memory, Register)| Brings the values from register to location Pointed at by the Memory Location. |
+| Branch | br | 9 | (Memory) | Unconditionally branches to Memory Location by changing the Program Counter. | 
+| Branch Negative | brn | a | (Register, Memory) | If the value in Register is negative, branches to Memory Location. |
+| Branch Positive | brp | b | (Register, Memory) | If the value in Register is negative, branches to Memory Location. |
+| Read Integer | rd | c | (Register) | Reads from Input box into Register. | 
+| Write Integer | wr | d | (Register) | Writes from register to the Output box. |
+| Load Constant | ldc |	e | (Register) | NOTE: I don't know how this works, Beard said, "need to be able to load -1." |
+| ??? | ?? | f | <?> | We can add our own instruction here, To be Determined later. |
+
+Examples: 
+|Instruction | Example Line of Code | Hexadecimal Translation | Result | 
+|----------------|----------------|-----------------| --------------------------------------------------------|
+| Halt | hlt | 0000 | Shows Over. |
+| Load | ld m0e r0 | 10e0 | r0 = m0e |
+| Store | st mff ip | 2ffc | mff = ip |
+| Add | add r0 r1 r0 | 3010 | r0 = r0 + r1 |
+| Subtract | sub r0 r1 r6 | 4016 | r6 = r0 - r1 |
+| Multiply | mul r2 r2 r1 | 5221 | r1 = r2 * r2 |
+| Divide | div r1 r2 r6 | 6126 | r6 = r1 / r2 | 
+| Load Indirect | ldi mff r0 | 7ff0 | mff held the value 0a00, r0 now holds the value of Memory location 0a (m0a) |
+| Store Indirect | sti mff r0 | 8ff0 | mff held the value 0a00, ma0 now holds the value of r0.|
+| Branch | br 00 | 9000 | Program Counter set to 00, which happens to be the start of out program. | 
+| Branch Negative | brn r0 m1a | a01a | r0 held the value -2, Program counter is set to 1a. |
+| Branch Positive | brp r7 m5b | a75b | r0 held the value 42, Program counter is set to 5b. |
+| Read Integer | rd r3 | c300 | The Input Box is awaits input. Upon entry r3 is set to the value of the Input Box. | 
+| Write Integer | wr r5 | d500 | The value of r5 is written into the Output Box. |
+| Load Constant | ldc |	e000 | Work in progress. |
+| ??? | ?? | f??? | Work in progress. |
