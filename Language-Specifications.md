@@ -1,3 +1,5 @@
+(NOTE: This is 90% done, there are a couple small issues still to be addressed, but I'll get to them with the team and professor. Right now this is strong enough to start writing and parsing our code.)
+
 Our project is creating an Introduction to Assembly Emulator styled after ARM, our professor also wants us add certain features present in similar projects like marie.js.org.  Considering the simplified scope, this page is to specify the use of the programming language.
 
 #Language basics
@@ -11,7 +13,7 @@ Instructions share the memory and be loaded starting at location 0.
 
 # Registers
 
-All registers can store 1 word of memory.
+All registers can store 1 unit of memory, that is 4 hexadecimal digits, a signed int16.
 
 | Name        | Hex Address | Quick Address|
 | -------------- | ----------- | ------------ |
@@ -31,6 +33,8 @@ All registers can store 1 word of memory.
 | Stack Pointer | r0xd | sp, rd |
 | Link Register | r0xe | lr, re |
 | Program Counter | r0xf | pc, rf |
+
+Please note that while things such as the Frame Pointer, Stack Pointer, and Link Register are present, their purpose and the in-depth memory management of actual assembly truly present in this emulator; however, they have been implemented in the notation for the sake of education. It is best practice for a programmers to stick to the first few registers and the intra-procedure scratch register (ip or rc) for their work.
 
 # Memory
 The user will address memory with 2 hex digits, from 00 to ff.
@@ -101,12 +105,15 @@ If the emulator allows the coding of values as described above, then the instruc
 | Load Indirect | ldi | 7 | (Memory, Register) | Brings the value from location Pointed at by the Memory Location to the register. |
 | Store Indirect | sti | 8 | (Memory, Register)| Brings the values from register to location Pointed at by the Memory Location. |
 | Branch | br | 9 | (Memory) | Unconditionally branches to Memory Location by changing the Program Counter. | 
-| Branch Negative | brn | a | (Register, Memory) | If the value in Register is negative, branches to Memory Location. |
-| Branch Positive | brp | b | (Register, Memory) | If the value in Register is negative, branches to Memory Location. |
-| Read Integer | rd | c | (Register) | Reads from Input box into Register. | 
-| Write Integer | wr | d | (Register) | Writes from register to the Output box. |
-| Load Constant | ldc |	e | (Register) | NOTE: I don't know how this works, Beard said, "need to be able to load -1." |
-| ??? | ?? | f | <?> | We can add our own instruction here, To be Determined later. |
+| Branch Zero | brz | a | (Register, Memory) | If the value in Register is 0, branches to Memory Location. |
+| Branch Negative | brn | b | (Register, Memory) | If the value in Register is negative, branches to Memory Location. |
+| Branch Positive | brp | c | (Register, Memory) | If the value in Register is negative, branches to Memory Location. |
+| Read Integer | rd | d | (Register) | Reads from Input box into Register. | 
+| Write Integer | wr | e | (Register) | Writes from register to the Output box. |
+| Load Constant | ldc |	f | (Register) | NOTE: I don't know how this works, Beard said, "need to be able to load -1." |
+
+A Note on Branching Design choice, in this emulation we were suggested to use a Branch Negative and Branch Positive, adding to this we made Branch Zero. Using these 3 instead of a Branch If Equal or Branch Greater Than may seem awkward, however as a tool for introducing students to assembly, this method will force them to recognize how comparisons actually work. (Also, I'm trying to stick as close as possible to the professor's prompt. - Traae.)
+
 
 Examples: 
 |Instruction | Example Line of Code | Hexadecimal Translation | Result | 
@@ -120,10 +127,26 @@ Examples:
 | Divide | div r1 r2 r6 | 6126 | r6 = r1 / r2 | 
 | Load Indirect | ldi mff r0 | 7ff0 | mff held the value 0a00, r0 now holds the value of Memory location 0a (m0a) |
 | Store Indirect | sti mff r0 | 8ff0 | mff held the value 0a00, ma0 now holds the value of r0.|
-| Branch | br 00 | 9000 | Program Counter set to 00, which happens to be the start of out program. | 
-| Branch Negative | brn r0 m1a | a01a | r0 held the value -2, Program counter is set to 1a. |
-| Branch Positive | brp r7 m5b | a75b | r0 held the value 42, Program counter is set to 5b. |
-| Read Integer | rd r3 | c300 | The Input Box is awaits input. Upon entry r3 is set to the value of the Input Box. | 
-| Write Integer | wr r5 | d500 | The value of r5 is written into the Output Box. |
-| Load Constant | ldc |	e000 | Work in progress. |
-| ??? | ?? | f??? | Work in progress. |
+| Branch | br | 9000 | Program Counter set to 00, which happens to be the start of out program. |
+| Branch Zero | brz r0 med | a0ed | r0 held the value 0, Program counter set to ed. |
+| Branch Negative | brn r0 m1a | b01a | r0 held the value -2, Program counter is set to 1a. |
+| Branch Positive | brp r7 m5b | c75b | r0 held the value 42, Program counter is set to 5b. |
+| Read Integer | rd r3 | d300 | The Input Box is awaits input. Upon entry r3 is set to the value of the Input Box. | 
+| Write Integer | wr r5 | e500 | The value of r5 is written into the Output Box. |
+| Load Constant | ldc |	f000 | WORK IN PROGRESS |
+
+# Commenting Code
+
+The user my comment there code similar to the most recent versions of arm.
+
+The semi-colon(;) or at(@)-symbol will tell the translator that everything on that line afterwards is a comment.
+
+A line of code is either demarcated with a semi-colon(;) or a new-line. Anything written after the semi-colon will be considered a comment and discarded by the translator. 
+
+The user may also demarcate a comment with the at(@)-symbol, everything else on the line after this will also be considered a comment.
+
+The nuance between these two symbols is that ; is used as a code line punctuation similar to C, while @ is a dedicated comment symbol.
+
+While the inner workings of our emulator may protect the user from comment-notation related bugs, it is best practice to end lines of code with a semi-colon, and to use @ when creating a full-line comment.
+
+
