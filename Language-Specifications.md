@@ -2,7 +2,7 @@
 
 Our project is creating an Introduction to Assembly Emulator styled after ARM, our professor also wants us add certain features present in similar projects like marie.js.org.  Considering the simplified scope, this page is to specify the use of the programming language.
 
-#Language basics
+# Language basics
 
 The language is written using the instruction sets listed below, implement some Arm style notation, and is highly simplified. 
 
