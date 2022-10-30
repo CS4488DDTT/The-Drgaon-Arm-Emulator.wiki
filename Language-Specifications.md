@@ -139,14 +139,14 @@ Examples:
 
 The user my comment there code similar to the most recent versions of arm.
 
-The semi-colon(;) or at(@)-symbol will tell the translator that everything on that line afterwards is a comment.
+The semi-colon(;) or at(@ @)-symbol will tell the translator that everything on that line afterwards is a comment.
 
 A line of code is either demarcated with a semi-colon(;) or a new-line. Anything written after the semi-colon will be considered a comment and discarded by the translator. 
 
-The user may also demarcate a comment with the at(@)-symbol, everything else on the line after this will also be considered a comment.
+The user may also demarcate a comment with an at(@)-symbol at the beginning and end of a sentence, everything in between will be considered a comment.
 
-The nuance between these two symbols is that ; is used as a code line punctuation similar to C, while @ is a dedicated comment symbol.
+The nuance between these two symbols is that ; is used as a code line punctuation similar to C, while @ @ is a dedicated comment symbol.
 
-While the inner workings of our emulator may protect the user from comment-notation related bugs, it is best practice to end lines of code with a semi-colon, and to use @ when creating a full-line comment.
+While the inner workings of our emulator may protect the user from comment-notation related bugs, it is best practice to end lines of code with a semi-colon, and to use @ @ when creating a full-line comment.
 
 
