@@ -137,6 +137,18 @@ Examples:
 
 # Commenting Code
 
+## Current:
+
+All lines of code must be semi-colon (;) terminated.
+All comments must be wrapped in the (@) symbol.
+
+EXAMPLE:
+
+add r1 r1 r1; @This line of code doubles the value in register 1 by addition@
+
+
+
+## Goal:
 The user my comment there code similar to the most recent versions of arm.
 
 The semi-colon(;) or at(@ @)-symbol will tell the translator that everything on that line afterwards is a comment.
