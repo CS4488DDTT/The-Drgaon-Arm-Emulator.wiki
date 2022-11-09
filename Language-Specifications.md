@@ -133,7 +133,7 @@ Examples:
 | Branch Positive | brp r7 m5b | c75b | r0 held the value 42, Program counter is set to 5b. |
 | Read Integer | rd r3 | d300 | The Input Box is awaits input. Upon entry r3 is set to the value of the Input Box. | 
 | Write Integer | wr r5 | e500 | The value of r5 is written into the Output Box. |
-| Load Constant | ldc |	f000 | WORK IN PROGRESS |
+| Skip | s | f000 | WORK IN PROGRESS |
 
 # Commenting Code
 
