@@ -1,7 +1,3 @@
-(NOTE: This is 90% done, there are a couple small issues still to be addressed, but I'll get to them with the team and professor. Right now this is strong enough to start writing and parsing our code.)
-
-Our project is creating an Introduction to Assembly Emulator styled after ARM, our professor also wants us add certain features present in similar projects like marie.js.org.  Considering the simplified scope, this page is to specify the use of the programming language.
-
 # Language basics
 
 The language is written using the instruction sets listed below, implement some Arm style notation, and is highly simplified. 
@@ -61,8 +57,6 @@ Notated as:
 Keep in mind that there is no separation of executable text and data in this emulator,
 if the Program Counter gets set to this line the number value will be attemptable as code.
 This is dangerous.
-
-EXTENSIBLE FEATURE: automatic value aliasing in code as quality of life improvement for the programmer. Not present in the MVP.
 
 # Labels
 
